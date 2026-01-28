@@ -73,9 +73,6 @@
               "    pm.response.to.have.header(\"Content-Type\" ,\"application/json; charset=utf-8\");\r",
               "});\r",
               "\r",
-              "pm.test(\"Status code 404 not found\", function () {\r",
-              "    pm.response.to.have.status(404);\r",
-              "});\r",
               "\r",
               "pm.test(\"Response time is less than 350ms\", function () {\r",
               "    pm.expect(pm.response.responseTime).to.be.below(350);\r",
@@ -103,6 +100,55 @@
           "raw": "{{JSONPlaceholder_POST}}",
           "host": [
             "{{JSONPlaceholder_POST}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POSTcode404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code 404 not found\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 350ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(80);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Request method is POST\", function () {\r",
+              "    pm.expect(pm.request.method).to.eql(\"POST\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"title\": \"foo\",\r\n   \"body\": \"bar\",\r\n   \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{JSONPlaceholder_POST}}/404",
+          "host": [
+            "{{JSONPlaceholder_POST}}"
+          ],
+          "path": [
+            "404"
           ]
         }
       },
