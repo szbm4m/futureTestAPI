@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "a31022b7-74af-4a61-a20e-6b9f710c2f98",
+    "name": "QATestAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49819178",
+    "_collection_link": "https://go.postman.co/collection/49819178-a31022b7-74af-4a61-a20e-6b9f710c2f98?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GETworkshopAPI",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body should contain 'qui'\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is present\", function () {\r",
+              "    pm.response.to.have.header(\"Content-Type\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{JSONPlaceholder_POST}}",
+          "host": [
+            "{{JSONPlaceholder_POST}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POSTworkshopAPI",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Successful POST request\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code name has string\", function () {\r",
+              "    pm.response.to.have.status(\"Created\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body contains correct data\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.id).to.eql(101);\r",
+              "    pm.expect(jsonData.body).to.eql(\"bar\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is present\", function () {\r",
+              "    pm.response.to.have.header(\"Content-Type\" ,\"application/json; charset=utf-8\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code 404 not found\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 350ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(350);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"title\": \"foo\",\r\n   \"body\": \"bar\",\r\n   \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{JSONPlaceholder_POST}}",
+          "host": [
+            "{{JSONPlaceholder_POST}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUTworkshopAPI",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Your test name\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.title).to.eql(\"fooAlone\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type is present\", function () {\r",
+              "    pm.response.to.have.header(\"Content-Type\",\"application/json; charset=utf-8\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(80);\r",
+              "});\r",
+              "\r",
+              "let response = pm.response.json();\r",
+              "pm.environment.set(\"id\", response.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"title\": \"fooAlone\",\r\n   \"body\": \"bar\",\r\n   \"userId\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{JSONPlaceholder_POST}}/1",
+          "host": [
+            "{{JSONPlaceholder_POST}}"
+          ],
+          "path": [
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELworkshopAPI",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"response body is {}\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.eql({});\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{JSONPlaceholder_POST}}/{{id}}",
+          "host": [
+            "{{JSONPlaceholder_POST}}"
+          ],
+          "path": [
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

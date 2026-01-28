@@ -1,0 +1,57 @@
+{
+	"id": "ff72f454-f08b-45dd-89da-ee4fcb9a154e",
+	"values": [
+		{
+			"key": "base_url",
+			"value": "https://fakestoreapi.com/products",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "dummyUser_url",
+			"value": "https://dummyjson.com/user",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "JSONPlaceholder_POST",
+			"value": "https://jsonplaceholder.typicode.com/posts",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "JSONPlaceholder_comments",
+			"value": "https://jsonplaceholder.typicode.com/comments",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "JSONPlaceholder_albums",
+			"value": "https://jsonplaceholder.typicode.com/albums",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "JSONPlaceholder_photo",
+			"value": "https://jsonplaceholder.typicode.com/photos",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "JSONPlaceholder_todos",
+			"value": "https://jsonplaceholder.typicode.com/todos",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "JSONPlaceholder_users",
+			"value": "https://jsonplaceholder.typicode.com/users",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"name": "Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2026-01-28T08:13:15.304Z",
+	"_postman_exported_using": "Postman/11.82.2"
+}
